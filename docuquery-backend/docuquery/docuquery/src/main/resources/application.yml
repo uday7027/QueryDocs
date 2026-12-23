@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: docuquery
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/docuquery
+    username: postgres
+    password: 12345678
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  ai:
+    session:
+      repository:
+        jdbc:
+          initialize-schema: always
+
+    ollama:
+      base-url: http://localhost:11434
+
+      chat:
+        model: qwen3:4b
+        options:
+          temperature: 0.7
+
+      embedding:
+        model: nomic-embed-text
+
+    vectorstore:
+      qdrant:
+        host: localhost
+        port: 6334
+        collection-name: docuquery_documents
+        use-tls: false
+        initialize-schema: true
+
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+
+server:
+  port: 8080
